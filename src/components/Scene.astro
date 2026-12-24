@@ -1,0 +1,11 @@
+---
+import { person } from '../data/content.js';
+const { id, side, command } = Astro.props;
+---
+<div class:list={['scene', side]}>
+  <section class="panel" id={id}>
+    <p class="command"><span>{person.handle}@web:~$</span> <span id={id === 'live' ? 'path' : undefined}>{command}</span></p>
+    <slot />
+  </section>
+</div>
+<div class="gap" aria-hidden="true"></div>

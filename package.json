@@ -1,0 +1,19 @@
+{
+  "name": "voidgrey.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/pdf.mjs",
+    "preview": "astro preview",
+    "pdf:private": "astro build && node --env-file=.env scripts/pdf.mjs --private"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^7.3.8"
+  }
+}

@@ -1,0 +1,19 @@
+---
+import Scene from './Scene.astro';
+import { person, projects } from '../data/content.js';
+import { ui } from '../data/ui.js';
+import { pushedAt } from '../lib/github.js';
+
+const { id, side, lang } = Astro.props;
+const project = projects[id], t = ui[lang], updated = pushedAt[project.repo];
+---
+<Scene id={id} side={side} command={`./${project.command}`}>
+  <h2>{project.title}</h2>
+  <p>{project.text[lang]}</p>
+  <slot />
+  <p class="meta">
+    {project.meta[lang]}{' '}
+    {updated && <span><time datetime={updated} data-relative>{updated.slice(0, 10)}</time> {t.updated}.</span>}{' '}
+    <a href={`${person.github}/${project.repo}`}>{t.source}</a>
+  </p>
+</Scene>

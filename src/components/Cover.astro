@@ -1,0 +1,23 @@
+---
+import peacock from '../data/peacock.txt?raw';
+const { label } = Astro.props;
+const colours: Record<string, string> = { k: '#26325c', t: '#3f57a3', y: '#dce6f5', b: '#7f9ae8', o: '#a9bdf0', l: '#a9bdf0' };
+
+// Sağ alt köşegenin ötesindeki pikseller sökülmüş sayılır; arılar beşini taşıyor.
+const pixels = peacock.split('\n').flatMap((row, y) => [...row].flatMap((code, x) => {
+  const removed = x * 0.75 + y * 0.9 - 52 + ((x * 7 + y * 13) % 5) > 0 && x > 24;
+  return code === '.' || removed ? [] : [{ x: x + 7, y: y + 3, fill: colours[code] }];
+}));
+const bees = [[49, 31, 't'], [58, 24, 'y'], [60, 37, 'b'], [69, 31, 't'], [74, 17, 'k']] as const;
+---
+<svg id="cover" viewBox="4 1 84 47" role="img" aria-label={label}>
+  {pixels.map((p) => <rect x={p.x} y={p.y} width=".9" height=".9" fill={p.fill} />)}
+  <ellipse cx="79" cy="43" rx="6" ry="2.4" fill="#05060c" />
+  {bees.map(([x, y, code]) => (
+    <Fragment>
+      <rect x={x + 2.6} y={y + 7} width="1.8" height="1.8" fill={colours[code]} />
+      <image href="/bee_wing.svg" x={x + 0.6} y={y - 2.4} width="7" height="7" />
+      <image href="/bee.svg" x={x} y={y} width="7.6" height="7.6" />
+    </Fragment>
+  ))}
+</svg>

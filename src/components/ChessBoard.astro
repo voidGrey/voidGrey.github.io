@@ -1,0 +1,31 @@
+---
+import { ui } from '../data/ui.js';
+const { lang } = Astro.props;
+const t = ui[lang], active = 2;
+const pieces: Record<string, string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+const board = [...'r.bqkb.rpppp.ppp..n..n......p.....B.P........N..PPPP.PPPRNBQK..R'];
+// chesscomplus eklentisinin kendi temaları
+const themes = [['#ebecd0', '#739552'], ['#f0d9b5', '#b58863'], ['#dee3e6', '#8ca2ad'], ['#efefef', '#8475b9'], ['#f6e3e1', '#c9726f'], ['#4b525d', '#1e202e']];
+---
+<div class="duo">
+  <div class="chess-preview">
+    <div class="player"><span id="opponent">{t.opponent}</span><span id="elo-opponent">1480</span></div>
+    <div id="board" role="img" aria-label={t.board}>
+      {board.map((code, i) => (
+        <i class={code === '.' ? undefined : code === code.toLowerCase() ? 'black' : 'white'} style={`background-color:${themes[active][(i + (i >> 3)) % 2]}`}>
+          {code === '.' ? '' : `${pieces[code.toLowerCase()]}\uFE0E`}
+        </i>
+      ))}
+    </div>
+    <div class="player"><span id="me">voidGrey</span><span id="elo-me">1512</span></div>
+  </div>
+  <div class="controls">
+    <small>{t.theme}</small>
+    <div id="themes">
+      {themes.map(([light, dark], i) => (
+        <button aria-label={t.themes[i]} title={t.themes[i]} aria-pressed={i === active ? 'true' : 'false'} data-light={light} data-dark={dark} style={`--light:${light};--dark:${dark}`}></button>
+      ))}
+    </div>
+    <button id="mask" aria-pressed="false">{t.streamer}</button>
+  </div>
+</div>

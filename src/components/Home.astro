@@ -1,0 +1,133 @@
+---
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import '../styles/site.css';
+import ChessBoard from './ChessBoard.astro';
+import Cover from './Cover.astro';
+import Links from './Links.astro';
+import Project from './Project.astro';
+import Scene from './Scene.astro';
+import { education, person, projects, skills, work } from '../data/content.js';
+import { cvFile, home, ui } from '../data/ui.js';
+import { latest } from '../lib/github.js';
+
+const { lang } = Astro.props;
+const t = ui[lang], other = lang === 'tr' ? 'en' : 'tr';
+const title = `${person.name}, ${person.role[lang].toLocaleLowerCase(lang)}`;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const strings = {
+  ...t.client,
+  cvFile: cvFile[lang],
+  projects: Object.entries(projects).map(([id, p]) => ({ id, command: p.command, title: p.title, short: p.short[lang] })),
+};
+const timeline = work.filter((item) => item.log !== false);
+const nav = ['id', 'live', 'log', 'end'];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#05060c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={absolute(home[lang])} />
+    <link rel="alternate" hreflang="tr" href={absolute(home.tr)} />
+    <link rel="alternate" hreflang="en" href={absolute(home.en)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={absolute(home[lang])} />
+    <meta property="og:image" content={absolute('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Uyanış başlamadan önce sayfanın bir an görünmesini engeller.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY < 50) {
+        document.documentElement.classList.add('boot');
+        setTimeout(() => document.documentElement.classList.remove('boot'), 4000);
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="eyes" aria-hidden="true"></canvas>
+    <div id="veil"></div>
+
+    <header id="top">
+      <div>
+        <h1>{person.name}</h1>
+        <p>{person.tagline[lang]}</p>
+        <div class="shell"><span>{person.handle}@web:~$</span> <a id="typed" href="#id" data-command={t.wake} aria-label={t.enter}>{t.client.scroll}</a></div>
+      </div>
+    </header>
+
+    <main>
+      <Scene id="id" side="left" command="whoami">
+        <div class="me">
+          <div id="photo"><img src="/mustafa.jpg" alt={t.photo} /><canvas aria-hidden="true"></canvas></div>
+          <div>
+            <h2>{person.name}</h2>
+            <p class="role">{person.role[lang]}, {person.city[lang]}</p>
+            <p>{person.intro[lang]}</p>
+            <Links lang={lang} />
+          </div>
+        </div>
+        <dl class="skills">{skills.map((skill) => <Fragment><dt>{skill.name[lang]}</dt><dd>{skill.items[lang]}</dd></Fragment>)}</dl>
+      </Scene>
+
+      <Scene id="live" side="right">
+        <canvas id="cells" role="img" aria-label={t.cells}></canvas>
+        <div class="now"><h2 id="name">{person.handle}</h2><p id="say"></p></div>
+        <div id="run"></div>
+        <form class="cli" id="cli"><label for="cmd">$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder={t.orType} /></form>
+        <p id="msg" aria-live="polite"></p>
+      </Scene>
+
+      <Project id="chess" side="left" lang={lang}><ChessBoard lang={lang} /></Project>
+
+      <Project id="sprite" side="right" lang={lang}>
+        <div class="tools"><input class="find" id="find" aria-label={t.findLabel} placeholder={t.find} /><div id="tabs"></div></div>
+        <div id="sprites"></div>
+        <p id="picked" aria-live="polite"></p>
+      </Project>
+
+      <Project id="qr" side="left" lang={lang}>
+        <div class="duo">
+          <div id="menu"></div>
+          <div><small>{t.panel}</small><ul id="orders" aria-live="polite"></ul><p id="no-orders" hidden>{t.noOrders}</p></div>
+        </div>
+      </Project>
+
+      <Project id="feed" side="right" lang={lang}><Cover label={t.cover} /></Project>
+
+      <Scene id="log" side="left" command="git log">
+        <h2>{t.experience}</h2>
+        <ol class="log">
+          {timeline.map((item, i) => <li style={`--i:${i}`}><time>{item.date?.[lang]}</time><b>{item.title[lang]}</b><em>{item.stack}</em></li>)}
+        </ol>
+        <p class="meta"><b>{t.education}</b>{education.title[lang]}. {education.school[lang]}, {education.detail[lang]}. <a href={education.certificate}>{t.certificate}</a></p>
+      </Scene>
+
+      <footer id="end">
+        <h2>{t.contact}</h2>
+        <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+        <Links lang={lang} />
+      </footer>
+    </main>
+
+    <nav id="tmux" aria-label={t.navLabel}>
+      <b>{person.handle}</b>
+      {nav.map((id, i) => <a href={`#${id}`}>{i}:{t.nav[i]}</a>)}
+      <span class="status">
+        {latest && <span class="commit">{t.lastCommit}: {latest[0]}, <time datetime={latest[1]} data-relative>{latest[1].slice(0, 10)}</time> · </span>}
+        <span id="percent"></span>
+      </span>
+      <a class="language" href={home[other]} hreflang={other} aria-label={t.otherLabel}>{t.other}</a>
+    </nav>
+    <div class="crt"></div>
+    <script is:inline type="application/json" id="strings" set:html={JSON.stringify(strings).replaceAll('<', '\\u003c')} />
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

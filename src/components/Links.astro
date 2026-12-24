@@ -1,0 +1,10 @@
+---
+import { person } from '../data/content.js';
+import { cvFile, ui } from '../data/ui.js';
+const { lang } = Astro.props;
+---
+<div class="actions">
+  <a class="cv" href={cvFile[lang]}>{ui[lang].cv}</a>
+  <a href={person.github}>GitHub</a>
+  <a href={person.linkedin}>LinkedIn</a>
+</div>
