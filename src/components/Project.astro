@@ -13,7 +13,7 @@ const project = projects[id], t = ui[lang], updated = pushedAt[project.repo];
   <slot />
   <p class="meta">
     {project.meta[lang]}{' '}
-    {updated && <span><time datetime={updated} data-relative>{updated.slice(0, 10)}</time> {t.updated}.</span>}{' '}
+    {updated && <span><time datetime={updated} data-relative data-repo={project.repo}>{updated.slice(0, 10)}</time> {t.updated}.</span>}{' '}
     <a href={`${person.github}/${project.repo}`}>{t.source}</a>
   </p>
 </Scene>

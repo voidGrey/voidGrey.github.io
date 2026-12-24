@@ -1,6 +1,6 @@
-# voidgrey.github.io
+# voidgrey.netlify.app
 
-Canlı CV'm: <https://voidgrey.github.io> ([English](https://voidgrey.github.io/en/))
+Canlı CV'm: <https://voidgrey.netlify.app> ([English](https://voidgrey.netlify.app/en/))
 
 Astro ile üretilen statik bir site. Arka plandaki gözler bir Web Worker içinde, Canvas 2D ile karakterlerden çizilir.
 
@@ -8,7 +8,8 @@ Astro ile üretilen statik bir site. Arka plandaki gözler bir Web Worker içind
 
 - İçerik: `src/data/content.js`. Site ve PDF CV aynı dosyadan üretilir.
 - Arayüz metinleri: `src/data/ui.js`
-- Son commit tarihleri her derlemede GitHub'dan gelir. Site `main` dalına her gönderimde ve her gün yeniden yayınlanır.
+- Son commit tarihleri GitHub'dan ziyaret anında gelir.
+- Yayın: `npm run build` sonrasında `dist/` klasörü Netlify'daki `voidgrey` projesine yüklenir. Adres `content.js` içindeki `site` alanındadır.
 
 ## Komutlar
 

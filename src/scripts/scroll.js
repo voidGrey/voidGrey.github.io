@@ -3,6 +3,7 @@ import { $, reducedMotion } from './dom.js';
 // Yarı elastik kaydırma: tekerlek yalnızca hedefi iter, sayfa süzülür.
 // Hareket bitince en yakın sahne yavaşça ortaya gelir. Yeni hareket onu hemen böler.
 const BAR = 36;
+const BADGE = 56; // Netlify rozeti dar ekranda altta bu kadar yer kaplar.
 const SETTLE_DELAY = 190;
 const scenes = [...document.querySelectorAll('.scene > .panel'), $('end')];
 
@@ -24,12 +25,13 @@ function glide(y) {
 
 // Her sahnenin serbestçe durulabilen aralığı. Ekrana sığanlarda bu tek noktadır.
 function restingRanges() {
-  const view = innerHeight - BAR;
+  const barTop = $('tmux').getBoundingClientRect().top <= 0 ? BAR : 0; // Dar ekranda çubuk üstte durur.
+  const view = innerHeight - BAR - (barTop ? BADGE : 0);
   return [[0, heroLength() * 0.36], ...scenes.map((scene, i) => {
     if (i === scenes.length - 1) return [scrollEnd(), scrollEnd()];
     const box = scene.getBoundingClientRect(), top = box.top + scrollY, bottom = box.bottom + scrollY;
     const centre = (top + bottom - view) / 2 - 4;
-    return box.height <= view - 28 ? [centre, centre] : [top - 28, bottom - view + 18];
+    return box.height <= view - 28 ? [centre - barTop, centre - barTop] : [top - 28 - barTop, bottom - view - barTop + 18];
   })];
 }
 

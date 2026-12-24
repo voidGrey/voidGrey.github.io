@@ -39,6 +39,7 @@ input::placeholder { color: var(--dim); opacity: 1; }
 #tmux {
   position: fixed; inset: auto 0 0; z-index: 15; height: 36px; display: flex; align-items: center;
   background: #0a0e1cf2; color: var(--dim); border-top: 1px solid var(--line); font-size: 14px; white-space: nowrap;
+  padding-right: 200px; /* Netlify rozeti sağ altta durur, düğmeleri örtmesin. */
 }
 #tmux a, #tmux b { padding: 0 12px; line-height: 35px; text-decoration: none; }
 #tmux b { background: #141b33; color: var(--ice); }
@@ -218,6 +219,8 @@ main { padding: 0 4vw; overflow-x: clip; }
   .log li::before { grid-area: 1 / 1; }
   .log li:not(:last-child)::after { top: 22px; height: calc(100% - 4px); }
   .log b { font-size: 15px; }
+  html { scroll-padding: 64px 0 28px; }
+  #tmux { inset: 0 0 auto; padding-right: 0; border-top: 0; border-bottom: 1px solid var(--line); }
   #tmux a { padding: 0 7px; font-size: 13px; }
   #tmux b, #tmux .status { display: none; }
   #tmux .language { margin-left: auto; }

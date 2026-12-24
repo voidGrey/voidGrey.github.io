@@ -121,7 +121,7 @@ const nav = ['id', 'live', 'log', 'end'];
       <b>{person.handle}</b>
       {nav.map((id, i) => <a href={`#${id}`}>{i}:{t.nav[i]}</a>)}
       <span class="status">
-        {latest && <span class="commit">{t.lastCommit}: {latest[0]}, <time datetime={latest[1]} data-relative>{latest[1].slice(0, 10)}</time> · </span>}
+        {latest && <span class="commit" data-github={person.handle}>{t.lastCommit}: <span>{latest[0]}</span>, <time datetime={latest[1]} data-relative>{latest[1].slice(0, 10)}</time> · </span>}
         <span id="percent"></span>
       </span>
       <a class="language" href={home[other]} hreflang={other} aria-label={t.otherLabel}>{t.other}</a>

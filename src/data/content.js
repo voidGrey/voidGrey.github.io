@@ -8,7 +8,7 @@ export const person = {
   email: 'rookiedev0@gmail.com',
   github: 'https://github.com/voidGrey',
   linkedin: 'https://www.linkedin.com/in/mustafaertargin/',
-  site: 'https://voidgrey.github.io',
+  site: 'https://voidgrey.netlify.app',
   city: { tr: 'İstanbul', en: 'Istanbul' },
   role: { tr: 'Yazılım geliştirici', en: 'Software developer' },
   tagline: {
